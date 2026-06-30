@@ -1,26 +1,231 @@
 @import "tailwindcss";
 
+/*
+  MAISON ROYALE — Luxury Hospitality Design System
+  Tailwind v4 theme tokens + custom luxury utilities
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light (Ivory) theme */
+  --background: #faf7f1;
+  --background-alt: #f3ede1;
+  --foreground: #1b1714;
+  --muted: #6f6557;
+  --card: #ffffff;
+  --card-foreground: #1b1714;
+  --border: #e5dccb;
+  --input: #ece3d3;
+  --ring: #c8a24b;
+
+  /* Brand gold */
+  --gold: #c8a24b;
+  --gold-soft: #d8bf86;
+  --gold-deep: #a07e2e;
+  --gold-100: #f6eed8;
+
+  /* Accents */
+  --wine: #6b2737;
+  --emerald: #20473b;
+
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0b0b0d;
+  --background-alt: #121216;
+  --foreground: #ede7dc;
+  --muted: #a59c8c;
+  --card: #15151a;
+  --card-foreground: #ede7dc;
+  --border: #26262e;
+  --input: #1c1c22;
+  --ring: #c8a24b;
+
+  --gold: #d4af37;
+  --gold-soft: #e6cf8b;
+  --gold-deep: #b8902f;
+  --gold-100: #2a2415;
+
+  --wine: #8a3347;
+  --emerald: #2c6452;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-100: var(--gold-100);
+  --color-wine: var(--wine);
+  --color-emerald: var(--emerald);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--gold);
+  color: #0b0b0d;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-deep);
+  border-radius: 999px;
+}
+
+@layer components {
+  .lux-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--input);
+    padding: 0.7rem 1rem;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .lux-input::placeholder {
+    color: var(--muted);
+  }
+  .lux-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 20%, transparent);
+  }
+  .lux-input option {
+    color: #1b1714;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(110deg, var(--gold-deep), var(--gold), var(--gold-soft), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gold-gradient {
+    background: linear-gradient(110deg, var(--gold-deep), var(--gold) 45%, var(--gold-soft));
+  }
+
+  /* Glassmorphism */
+  .glass {
+    background: color-mix(in srgb, var(--card) 55%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
+  }
+
+  .glass-dark {
+    background: rgba(10, 10, 12, 0.45);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .shadow-luxe {
+    box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.25);
+  }
+
+  .shadow-gold {
+    box-shadow: 0 10px 40px -12px color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .tracking-luxe {
+    letter-spacing: 0.28em;
+  }
+
+  .container-luxe {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-luxe {
+      padding-inline: 2.5rem;
+    }
+  }
+}
+
+/* Keyframe animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-kenburns { animation: kenburns 18s ease-out forwards; }
+
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--gold) 40%, transparent) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
 }
